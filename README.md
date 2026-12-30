@@ -1,5 +1,9 @@
 # Portable Voice Assistant using ESP32-S3
 
+[![Host model tests](https://github.com/niketansorte2005-sketch/esp32-s3-portable-voice-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/niketansorte2005-sketch/esp32-s3-portable-voice-assistant/actions/workflows/ci.yml)
+
+[Verified GitHub Actions run](https://github.com/niketansorte2005-sketch/esp32-s3-portable-voice-assistant/actions/runs/52763960174) · Workflow runs the repository's documented host model tests and demo.
+
 **Electronics & Communication Engineering | Third-Year Mini Project | 2025–2026**
 
 <p align="center">
@@ -168,6 +172,22 @@ Requirements: a C++11 compiler and Make. Five actual host test groups passed:
 5. Response completion and safe reset
 
 The complete [firmware notes](docs/FIRMWARE.md) explain the historical Arduino setup, architecture boundaries and next integration steps.
+
+### Reproducible companion-model output
+
+The separately added C++ state model also runs automatically in GitHub Actions. Its actual local output is preserved in [the example transcript](docs/demo/state-demo.txt):
+
+```text
+System OFF | LEDs: 000
+Sleeping | LEDs: 000
+Listening | LEDs: 000
+Hello! | LEDs: 000
+LED1 ON | LEDs: 100
+Listening | LEDs: 100
+System OFF | LEDs: 000
+```
+
+This is a model of the reported interaction states, not a live ESP32 flash, speech-to-text, Wokwi rerun or Gemini test. The actual academic project photos and historical evidence remain the primary project record.
 
 ## 8. Practical applications and future scope
 

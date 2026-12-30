@@ -1,0 +1,8 @@
+./build/demo
+System OFF | LEDs: 000
+Sleeping | LEDs: 000
+Listening | LEDs: 000
+Hello! | LEDs: 000
+LED1 ON | LEDs: 100
+Listening | LEDs: 100
+System OFF | LEDs: 000
