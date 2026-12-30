@@ -1,95 +1,199 @@
 # Portable Voice Assistant using ESP32-S3
 
-**Third-year B.Tech Electronics and Communication Engineering mini-project, 2025–26**
+**Electronics & Communication Engineering | Third-Year Mini Project | 2025–2026**
 
-An embedded voice-assistant prototype built around the ESP32-S3. The team designed a portable interface combining digital audio peripherals, an OLED display, Wi-Fi connectivity and a cloud-assisted response architecture using Google's Gemini API.
+<p align="center">
+  <img src="images/prototype/prototype-top-view.jpg" alt="Top view of the assembled ESP32-S3 voice assistant prototype" width="850">
+</p>
 
-![Assembled breadboard prototype](images/prototype/prototype-top-view.jpg)
+*Actual breadboard prototype developed for the academic project. The photograph is cropped at the right edge to keep the focus on the hardware.*
 
-*Actual breadboard prototype photograph supplied with the project materials. Historical testing in the report was performed in Wokwi.*
+### Project at a glance
 
-## Project overview
-
-The objective was to explore a low-cost, customizable human–machine interface that could indicate an assistant's state, accept commands and control connected outputs. The ESP32-S3 coordinates the microphone interface, OLED status feedback, GPIO and proposed cloud/audio response pipeline. A rechargeable power subsystem was included in the physical prototype design.
-
-This is a record of a **team academic project** from Group 07, Kavikulguru Institute of Technology and Science, Ramtek, Department of Electronics and Communication Engineering. Niketan Sorte was a member of the project team, under the guidance of Dr. P. S. Ashtankar. The original report credits the complete group; student identifiers and other personal records are deliberately not published.
-
-## System architecture
-
-```mermaid
-flowchart LR
-    MIC["INMP441 microphone"] -->|I2S input| ESP["ESP32-S3"]
-    ESP <-->|Wi-Fi / HTTPS JSON| GEM["Gemini API (designed cloud path)"]
-    ESP -->|I2C| OLED["128×64 SSD1306 OLED"]
-    ESP -->|GPIO| LED["Status / device-control LEDs"]
-    ESP -->|I2S output (designed)| AMP["MAX98357A amplifier"]
-    AMP --> SPK["Speaker"]
-    SW["Switch / volume buttons"] --> ESP
-    PWR["Rechargeable power subsystem"] --> ESP
-```
-
-The documented architecture includes an audio capture and playback path. The archived report sketch demonstrates I2S input configuration, OLED states and a fixed text prompt through the Gemini endpoint; it does **not** implement actual microphone audio streaming, speech-to-text or audio playback. The Wokwi screenshots validate the assistant workflow and GPIO/visual feedback rather than a live cloud voice exchange.
-
-### Hardware used in the project design
-
-| Component | Purpose |
+| Category | Details |
 |---|---|
-| ESP32-S3 N16R8 | Central controller, Wi-Fi, audio and I/O interfaces |
-| INMP441 I2S MEMS microphone | Digital audio input |
-| SSD1306 OLED, 128×64 | Assistant state and visual feedback |
-| MAX98357A I2S amplifier and small speaker | Designed audio output |
-| LEDs, current-limiting resistors, slide switch and push buttons | State indicators, simulated device control and user inputs |
-| Rechargeable Li-ion battery, TP4056 charging module and MT3608 boost module | Portable power subsystem in the original design |
+| Microcontroller | ESP32-S3 N16R8 |
+| Audio interfaces | INMP441 digital MEMS microphone; MAX98357A I2S audio amplifier |
+| Display | SSD1306 OLED, 128 × 64 pixels, I2C |
+| Communication | Wi-Fi and JSON/HTTPS request architecture for Google Gemini |
+| Development | Arduino IDE, Embedded C/C++, Wokwi |
+| Demonstration | Physical breadboard assembly and Wokwi assistant workflow |
+| Academic context | Group 07, KITS Ramtek, Department of ECE |
 
-See [hardware and interfaces](docs/HARDWARE.md) for documented pin information and the distinction between the report sketch and Wokwi circuit. It is not a certified wiring or power-safety guide.
+[Detailed project report](docs/PROJECT_REPORT.md) · [Hardware and pin map](docs/HARDWARE.md) · [Firmware notes](docs/FIRMWARE.md) · [Test evidence](docs/TESTING.md) · [Project gallery](docs/PROJECT_GALLERY.md)
 
-## Implementation and evidence
+## 1. Introduction
 
-The report documents five Wokwi test scenarios.
+Conventional switches and buttons are effective for device control, but they can make interaction less convenient when a user needs a hands-free interface. Commercial voice assistants have extensive cloud capabilities, yet their hardware and firmware are not always accessible for embedded-systems experimentation.
 
-| Scenario | Reported result |
+The aim of this mini-project was to investigate a customizable, low-cost voice-assistant architecture using the ESP32-S3. The design brings digital audio, cloud connectivity, visual status feedback and GPIO-based device control into a single portable embedded prototype.
+
+The academic work was completed by **Group 07** during the third year of the B.Tech Electronics and Communication Engineering programme at Kavikulguru Institute of Technology and Science, Ramtek. Niketan Sorte was a member of the project team, guided by Dr. P. S. Ashtankar.
+
+## 2. Project objectives
+
+1. Integrate a Wi-Fi-enabled microcontroller with an I2S microphone and digital audio output subsystem.
+2. Implement an OLED-based interface to indicate assistant states such as sleeping, listening, processing and responding.
+3. Explore a cloud-assisted command and response workflow using the Gemini API.
+4. Demonstrate the assistant's ability to control external low-voltage test outputs using GPIO.
+5. Investigate a rechargeable power architecture for portability.
+6. Validate core state transitions and peripheral interactions using a reproducible simulation.
+
+## 3. System architecture
+
+![System block diagram from the academic report](images/report/system-block-diagram.jpg)
+
+*Original conceptual block diagram from section 3.5 of the academic report. The drawing describes the intended system; the full audio, cloud and power paths were not independently validated.*
+
+The design is organized into five subsystems:
+
+| Subsystem | Components | Function |
+|---|---|---|
+| Input | INMP441 I2S MEMS microphone, buttons, switch | Proposed audio acquisition and user input |
+| Processing | ESP32-S3 | Peripheral coordination, control logic, networking |
+| Cloud | Wi-Fi connection, Gemini API | Designed natural-language processing and response generation |
+| Output | SSD1306 OLED, status LEDs, MAX98357A and speaker | Display feedback, GPIO output and designed audio response |
+| Power | Li-ion cell, TP4056 charger, MT3608 converter, switch | Proposed portable power regulation and charging |
+
+### Signal and communication paths
+
+- **I2S input:** the microphone interface uses serial bit clock, word-select and digital data signals. The archived sketch configures a nominal 16 kHz receive interface.
+- **I2C display:** the ESP32-S3 updates the OLED using a two-wire interface; the report sketch initializes the screen at address `0x3C`.
+- **Wi-Fi and JSON:** the report firmware forms a JSON request containing a fixed input string and uses the historical Gemini endpoint to illustrate cloud communication.
+- **GPIO:** the Wokwi simulation connects three LED outputs, an OLED and a slide switch, providing a reproducible platform for testing the interaction logic.
+- **I2S output:** the physical design incorporates the MAX98357A and speaker as the intended response path; playback is not implemented in the provided sample firmware.
+
+The full physical prototype photographs and simulation screenshots are preserved separately so that readers can distinguish real assembly from simulated operation.
+
+## 4. Hardware components
+
+| Component | Reported specification or interface | Role |
+|---|---|---|
+| ESP32-S3 N16R8 | 16 MB flash, 8 MB PSRAM variant; Wi-Fi, GPIO, I2C, I2S | Central controller |
+| INMP441 | Digital MEMS microphone; 3.3 V I2S | Audio acquisition |
+| SSD1306 OLED | 128 × 64; I2C | Assistant animation and status |
+| MAX98357A | Digital I2S class-D amplifier | Intended speaker drive |
+| Mini speaker | 4/8 Ω type, 3 W typical as specified in report | Intended audio output |
+| Li-ion battery | 3.7 V nominal cell type | Portable energy source |
+| TP4056 | Single-cell charging module | Rechargeable power design |
+| MT3608 | DC–DC step-up module | Voltage regulation design |
+| Slide switch | SPDT | Power or state control, depending on implementation |
+| LEDs | Red, green, yellow indicators | State and device-control demonstration |
+| Resistors | 220 Ω and 4.7 kΩ values in report | LED current limiting and proposed I2C pull-ups |
+| Push buttons | Momentary switches | Intended volume control |
+
+The values above reflect the report's component specifications, not independently measured performance. Refer to the [detailed hardware documentation](docs/HARDWARE.md) before interpreting the pin or power connections.
+
+### Circuit design
+
+The [original circuit drawing](images/report/original-circuit.png) is preserved in the detailed project report as academic design evidence. The report's conceptual schematic, the simplified Wokwi circuit and the supplied example firmware are not necessarily identical. The physical battery circuit and audio stages were not independently checked, so the drawing should not be used as an unverified wiring or charging guide.
+
+## 5. Working principle
+
+![Proposed voice assistant workflow from original report](images/report/assistant-flowchart.png)
+
+*Original flowchart from section 3.6 of the report, representing the designed end-to-end workflow.*
+
+| Stage | System behaviour |
 |---|---|
-| Switch OFF | Assistant deactivated |
-| Initialization | OLED displayed sleeping/idle animation |
-| Listening mode | OLED transitioned to listening animation |
-| Greeting | OLED displayed “Hello!” |
-| LED control | LED1 activated, with OLED confirmation |
+| Power control | Slide switch enables or disables the assistant workflow. |
+| Initialization | The controller initializes serial communication, the OLED and interfaces. |
+| Idle | The OLED displays the assistant's sleeping state. |
+| Activation | A wake command is modeled as a transition to listening. |
+| Processing | Proposed input is processed and sent to a cloud response service. The archived sketch uses a fixed text prompt. |
+| Response | The assistant presents a visual response or output confirmation; speech playback is the designed extension. |
+| Device control | The simulated assistant turns on the corresponding LED when a supported command is received. |
+| Recovery | The system returns to listening or is disabled using the switch. |
 
-![Wokwi listening state](images/wokwi/03-listening.png)
+The software and hardware were approached as separate subsystems to make debugging easier. The report uses Wokwi to observe state transitions and display/LED behavior without requiring real-time microphone capture.
 
-![Wokwi LED control state](images/wokwi/05-led1-on.png)
+## 6. Implementation and testing
 
-[See all prototype photos and original simulation screenshots](docs/PROJECT_GALLERY.md). [Read test results and verification limits](docs/TESTING.md).
+### Physical prototype
 
-## Source and getting started
+| Speaker-side view | Indicator and OLED-side view |
+|---|---|
+| ![Speaker and breadboard wiring](images/prototype/prototype-speaker-side.jpg) | ![Breadboard LEDs and display](images/prototype/prototype-led-side.jpg) |
 
-### Original report sketch
+[View the OLED close-up and all original hardware photos](docs/PROJECT_GALLERY.md).
 
-The Arduino C++ sketch from the report is preserved in [firmware/ReportExample/ReportExample.ino](firmware/ReportExample/ReportExample.ino), with an explanatory archival header. It demonstrates peripheral initialization and the text-based Gemini request format. It retains the original placeholder credentials; no private Wi-Fi or API keys are included. The original endpoint and ESP32 I2S driver API are historical; current cloud compatibility and compilation against a newer ESP32 core have not been verified.
+### Simulation results (Wokwi)
 
-The full original hardware firmware and Wokwi project source were not included in the supplied report. See [firmware notes](docs/FIRMWARE.md) for setup context and known gaps.
+The academic report records five main scenarios, supported by the original simulation screenshots:
 
-### Offline workflow demonstration
+| Test scenario | Observed result in the report | Evidence |
+|---|---|---|
+| System disabled | Assistant entered the OFF condition; report describes “System OFF” | [Power-off screenshot](images/wokwi/01-power-off.png) |
+| Assistant initialization | Sleeping/idle expression on the OLED | [Idle screenshot](images/wokwi/02-idle-sleeping.png) |
+| Listening | OLED displayed the listening animation | [Listening screenshot](images/wokwi/03-listening.png) |
+| Greeting | OLED showed “Hello!” with response animation | [Greeting screenshot](images/wokwi/04-greeting.png) |
+| LED1 control | LED1 illuminated and OLED indicated confirmation | [LED1 screenshot](images/wokwi/05-led1-on.png) |
 
-A separate C++ host model was added while preparing this repository to make the reported interaction logic reproducible without a board, internet connection or API key. It is a documentation companion, not a claim that it is the exact original Wokwi or physical-device firmware.
+| Listening mode | LED1 command output |
+|---|---|
+| ![Wokwi listening state](images/wokwi/03-listening.png) | ![Wokwi LED1 output](images/wokwi/05-led1-on.png) |
 
-With a C++11 compiler and Make:
+These observations demonstrate the OLED interface, state progression, simulated activation and GPIO output. See the [test results and limitations](docs/TESTING.md) for the distinction between original report evidence and the separately tested local model.
+
+## 7. Software implementation
+
+### Archived academic sketch
+
+[firmware/ReportExample/ReportExample.ino](firmware/ReportExample/ReportExample.ino) preserves the sketch printed in section 3.3 of the original report, with an archival header. It includes:
+
+- ESP32 Wi-Fi, HTTPClient and ArduinoJson initialization
+- SSD1306 OLED and I2C setup
+- I2S microphone input configuration
+- Status LED control
+- JSON construction using a fixed text prompt, `Hello Gemini`
+- Serial response output and OLED state messages
+
+It is **not** the complete physical voice-processing firmware. The sample does not read the microphone audio buffer, transmit recorded speech, implement speaker playback or include the full Wokwi command logic. A complete original hardware sketch was not supplied. The archived endpoint and driver compatibility have not been revalidated.
+
+### Runnable offline workflow model
+
+The repository also contains a lightweight C++ companion added after the academic project. It models the documented assistant states and LED command logic for demonstration without cloud credentials or hardware. It is not the original Wokwi firmware.
 
 ```bash
 make test
 make demo
 ```
 
-The demo covers power control, wake/idle/listening/responding states, greeting and three LED outputs. It performs no speech recognition or cloud requests.
+Requirements: a C++11 compiler and Make. Five actual host test groups passed:
 
-## Applications and next steps
+1. Power gating and reset
+2. Wake/listening state
+3. Greeting response
+4. LED commands and invalid inputs
+5. Response completion and safe reset
 
-- Hands-free user interfaces for embedded systems.
-- Interactive IoT and smart-home experimentation with low-voltage test outputs.
-- Assistive-interface and edge/cloud integration research.
+The complete [firmware notes](docs/FIRMWARE.md) explain the historical Arduino setup, architecture boundaries and next integration steps.
 
-The next engineering steps are to connect verified PCM capture to the chosen speech-processing interface, implement secure cloud requests and response playback, validate on the physical prototype, measure latency and battery performance, and evaluate actual speech recognition in realistic audio conditions.
+## 8. Practical applications and future scope
 
-## Repository notes
+The prototype explores embedded human–machine interaction for low-voltage IoT demonstrations, smart-home test interfaces, educational assistants and accessibility research.
 
-The original group report and photographs were used to prepare this portfolio documentation. The full report contains student identifiers and institutional paperwork and is not included publicly. The archived team code and images are shared here as project evidence; the report does not specify a public reuse license for them. Third-party libraries and services retain their respective terms.
+Future improvements include validated speech acquisition and playback, supported secure cloud requests, offline wake-word detection, network failure recovery, robust audio timing, battery/power measurements and enclosure design. Recognition accuracy, real-time response latency, battery life and physical audio playback require dedicated testing before real-world use.
+
+## 9. Repository structure
+
+```text
+firmware/ReportExample/    Original report Arduino sketch
+simulation/                Separate local workflow model and demo
+tests/                     Companion model verification
+images/prototype/          Supplied physical prototype photographs
+images/wokwi/              Original academic simulation screenshots
+images/report/             Report circuit, block and flow diagrams
+docs/PROJECT_REPORT.md     Detailed report-based engineering overview
+docs/HARDWARE.md           Component specifications and interface notes
+docs/FIRMWARE.md           Archived firmware and implementation scope
+docs/TESTING.md            Documented and independently tested outcomes
+docs/PROJECT_GALLERY.md    Photo and simulation evidence gallery
+Makefile                   Local test and demo targets
+```
+
+## Acknowledgements and provenance
+
+Third-year group mini-project, Department of ECE, KITS Ramtek, academic year 2025–2026. Prepared from the project team's report and genuine prototype photographs; credit belongs to the group. The original full report contains student identifiers and administrative paperwork and has not been posted publicly. Historical material has no stated public reuse license.
+
+The report's physical assembly is shown in photos; verified original results are Wokwi simulations. The later C++ companion has been tested locally. No live voice recognition, cloud response accuracy or physical playback claims are made beyond the supplied evidence.

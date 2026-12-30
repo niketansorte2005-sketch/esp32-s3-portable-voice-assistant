@@ -2,6 +2,26 @@
 
 The original mini-project report describes an ESP32-S3 N16R8 development board, an INMP441 digital microphone, SSD1306 128×64 OLED, MAX98357A audio amplifier, speaker, status LEDs, switches and a rechargeable power subsystem. The supplied photographs show the assembled breadboard prototype with modules and interconnections.
 
+## Complete bill of materials from the report
+
+| Component | Reported role / type |
+|---|---|
+| ESP32-S3 N16R8 module | Wi-Fi microcontroller development board |
+| INMP441 microphone | 3.3 V digital I2S microphone |
+| SSD1306 OLED | 128×64, I2C |
+| MAX98357A amplifier | I2S digital class-D audio stage |
+| Speaker | Small 4/8 Ω, 3 W typical per report |
+| Rechargeable Li-ion cell | 3.7 V nominal type |
+| TP4056 module | Single-cell charging stage |
+| MT3608 module | Step-up voltage conversion design |
+| SPDT slide switch | Manual activation/power control |
+| Three indicator LEDs | State and output demonstration |
+| 220 Ω / 4.7 kΩ resistors | Current limiting and proposed pull-up components |
+| Momentary push buttons | Proposed volume control |
+| Breadboard and jumper wires | Prototype assembly |
+
+The values are the report's design specifications, not measurements of the assembled board. The [historical circuit drawing and block diagram](PROJECT_REPORT.md#46-original-circuit-drawing) are for project documentation only.
+
 ## Interfaces recorded in the report
 
 | Subsystem | Interface | Purpose |

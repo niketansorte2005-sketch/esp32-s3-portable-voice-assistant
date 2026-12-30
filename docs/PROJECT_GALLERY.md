@@ -3,7 +3,7 @@
 ## Physical prototype (original supplied photos)
 
 ![Top view of the breadboard assembly](../images/prototype/prototype-top-view.jpg)
-*Top view: ESP32-S3, OLED, microphone/amplifier, indicator LEDs and prototype power components.*
+*Top view: ESP32-S3, OLED, microphone/amplifier, indicator LEDs and prototype power components. The right edge was cropped for presentation; the hardware itself is unchanged.*
 
 ![Speaker and controller side](../images/prototype/prototype-speaker-side.jpg)
 *Speaker-side view of the breadboard interconnections.*
