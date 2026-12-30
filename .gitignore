@@ -1,0 +1,11 @@
+build/
+.arduinoIDE/
+.env
+.env.*
+secrets.h
+credentials.h
+*.pem
+*.key
+*.bin
+*.elf
+*.map
