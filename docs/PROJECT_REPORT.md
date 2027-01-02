@@ -102,7 +102,7 @@ The original report code is preserved at [ReportExample.ino](../firmware/ReportE
 
 ![Physical breadboard prototype](../images/prototype/prototype-top-view.jpg)
 
-The supplied physical photographs show the ESP32 development board, OLED, indicators, wiring, small speaker and power/audio modules arranged on a breadboard. The photograph has been cropped along the right edge for presentation; the hardware content is unchanged.
+The supplied physical photographs show the ESP32 development board, OLED, indicators, wiring, small speaker and power/audio modules arranged on a breadboard.
 
 ![Prototype from OLED side](../images/prototype/prototype-led-side.jpg)
 

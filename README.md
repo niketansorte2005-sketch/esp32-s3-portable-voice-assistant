@@ -10,7 +10,7 @@
   <img src="images/prototype/prototype-top-view.jpg" alt="Top view of the assembled ESP32-S3 voice assistant prototype" width="850">
 </p>
 
-*Actual breadboard prototype developed for the academic project. The photograph is cropped at the right edge to keep the focus on the hardware.*
+*Actual breadboard prototype developed for the academic project.*
 
 ### Project at a glance
 
